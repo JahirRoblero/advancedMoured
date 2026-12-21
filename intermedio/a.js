@@ -56,4 +56,15 @@ let person2 = {
 
 person2.walk();
 // - this léxico
-const handler = {};
+const handler = {
+  name: "Jahir Cabron",
+  greeting: function () {
+    console.log(`hola, ${this.name}`);
+  },
+  arrowGretting: () => {
+    console.log(`hola, ${this.name}`);
+  },
+};
+
+handler.greeting();
+handler.arrowGretting();
