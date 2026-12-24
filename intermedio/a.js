@@ -11,19 +11,29 @@ console.log(b);
 const greet = function (name) {
   console.log(`Hola ${name}`);
 };
+
 greet("Juan");
 
 function processGreeting(greetFunction, name) {
-  greetFunction(name);
+  greet(name);
 }
 
-function returnGreeting(name) {
-  return greet(name);
+function returnGreeting() {
+  return greet;
 }
 
 returnGreeting("Pedro");
+processGreeting(greet, "Jahir procesado");
+
+const greet2 = returnGreeting();
+greet2("braiz");
 
 //Arrow Functions avanzadas
+
+const myFunc2 = (name) => {
+  console.log(`hola ${name}`);
+};
+
 const greetArrow = (name) => {
   console.log(`Hola ${name}`);
 };
@@ -65,6 +75,8 @@ const handler = {
     console.log(`hola, ${this.name}`);
   },
 };
+
+//cuando hablamos del arrowfunction, podemos checar que esas funciones crean un contesto nuevo
 
 handler.greeting();
 handler.arrowGretting();
