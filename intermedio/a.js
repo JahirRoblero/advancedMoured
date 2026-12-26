@@ -88,3 +88,31 @@ handler.arrowGretting();
 (function () {
   console.log("Life clasico");
 })();
+
+(() => {
+  console.log("Life con arrow function");
+})();
+
+//Parametros rest (...), cuando no sabemos que parametreos puede recibir una funcion ponemos los parameteros rest
+//El parametro rest, genera un arreglo en automatico de los parametros.
+function sum(...numbers) {
+  console.log(numbers);
+  for (var i = 0; i < numbers.length; i++) {
+    console.log(numbers[i]);
+  }
+
+  for (let numero of numbers) {
+    console.log(numero);
+  }
+
+  let result = 0;
+
+  for (let numero2 of numbers) {
+    result = result + numero2;
+  }
+  return result;
+}
+
+console.log(sum(1, 2, 3, 4, 5));
+
+//Operador spread (...)
