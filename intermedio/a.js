@@ -179,3 +179,19 @@ console.log(sumwith(1, 3));
 //currying
 //Transformar una función que recibe varios parametros en una disfunción que en realidad
 //va a recibir uno cada vez
+function currySum(a) {
+  return function (b) {
+    return function (c) {
+      return a + b + c;
+    };
+  };
+}
+
+const sumAB = currySum(15)(13);
+const sumC = sumAB(3);
+console.log(sumAB(3));
+console.log(sumAB(1));
+console.log(sumAB(10));
+
+//CALLBACKS
+//El concepto de callbacks esque a una funcion le pasamos otra función como argumento
