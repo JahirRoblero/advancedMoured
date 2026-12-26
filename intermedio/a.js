@@ -65,14 +65,14 @@ let person2 = {
 };
 
 person2.walk();
-// - this léxico
+// - this léxico, cuandp seleccionnamos una variable que esta dentro de nuestro objeto ponemos el this
 const handler = {
   name: "Jahir Cabron",
   greeting: function () {
     console.log(`hola, ${this.name}`);
   },
   arrowGretting: () => {
-    console.log(`hola, ${this.name}`);
+    console.log(`hola, ${this.name}`); //Las arrowfunnction crean su propio contexto, por eso aqui nos da el undefined
   },
 };
 
@@ -80,3 +80,11 @@ const handler = {
 
 handler.greeting();
 handler.arrowGretting();
+
+//LIFE (Expresión de funcion invocada inmediatamente)
+
+//- LIFE clasico
+
+(function () {
+  console.log("Life clasico");
+})();
