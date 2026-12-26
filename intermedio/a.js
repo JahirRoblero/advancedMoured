@@ -115,4 +115,67 @@ function sum(...numbers) {
 
 console.log(sum(1, 2, 3, 4, 5));
 
-//Operador spread (...)
+//Operador spread (...), expandir elementos de un arreglo
+const numbers = [1, 2, 3, 4];
+
+function sumWithSpread(a, b, c) {
+  return a + b + c;
+}
+
+console.log(sumWithSpread(1, 2, 3));
+//El arreglo puede tener mas y nmo hay problema, porque solo desempaqueta los primeros 3 valores que necesita y con los que encaja
+//Pero si le meto menos si hay problemas, porque c no es nada
+console.log(sumWithSpread(...numbers)); //Con los 3 puntos empacamos y desempaquetamos arreglos
+
+//Clousers (Clausuras)
+//Una clausura ocurre cuando una función que es interna a otra función va acceder a variables de la función externa
+function createCounter() {
+  let counter = 0;
+  return function () {
+    counter++;
+    console.log(`Contador: ${counter}`);
+  };
+}
+
+const counter = createCounter();
+counter();
+counter();
+counter();
+
+//Aqui los contadores dependera de la variable donde estemos guardando los valores por ejemplo
+const counter2 = createCounter();
+counter2();
+counter2();
+counter2();
+
+//Recursividad
+//La recursividad es una función que se llama asi mismoi
+
+//calcular factorial
+function factorial(numero) {
+  if (numero == 0) {
+    return 0;
+  }
+  if (numero == 1) return 1;
+  return numero * factorial(numero - 1);
+}
+
+console.log(factorial(5));
+
+//Funciones parciales, es la idea de dividir una función con varios parametros en funciones mas pequeñas que reciben partye de los parametros
+//Y retorna una nueva función que espera los siguientes parametros.
+function partialSum(a) {
+  return function (b, c) {
+    return sum(a, b, c);
+  };
+}
+
+//Para lo que nos sirve esque tenemos un valor fijo que no cambia, y entonces no es nnnecesario
+//pasar siempre todos los parametros de la función
+const sumwith = partialSum(4);
+console.log(sumwith(2, 3));
+console.log(sumwith(1, 3));
+
+//currying
+//Transformar una función que recibe varios parametros en una disfunción que en realidad
+//va a recibir uno cada vez
